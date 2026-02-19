@@ -4,14 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ATM Rablás Jelentés</title>
- 
+
 <style>
 body {
     margin: 0;
     font-family: Arial, sans-serif;
 }
- 
-/* TELJES ATM HÁTTÉR */
+
 #atm-report {
     position: relative;
     min-height: 100vh;
@@ -22,8 +21,7 @@ body {
     justify-content: center;
     align-items: center;
 }
- 
-/* Sötét overlay */
+
 .atm-overlay {
     background: rgba(0, 0, 0, 0.75);
     width: 100%;
@@ -32,7 +30,7 @@ body {
     justify-content: center;
     align-items: center;
 }
- 
+
 .report-form {
     background: rgba(20, 20, 20, 0.95);
     padding: 35px;
@@ -43,11 +41,11 @@ body {
     text-align: center;
     color: white;
 }
- 
+
 .report-form h2 {
     margin-bottom: 25px;
 }
- 
+
 .report-form input {
     width: 100%;
     padding: 12px;
@@ -56,7 +54,7 @@ body {
     border-radius: 6px;
     font-size: 14px;
 }
- 
+
 .report-form button {
     width: 100%;
     padding: 12px;
@@ -68,93 +66,98 @@ body {
     cursor: pointer;
     transition: 0.3s;
 }
- 
+
 .report-form button:hover {
     background: #cc0000;
 }
- 
+
 #atm-message {
     margin-top: 15px;
     font-weight: bold;
 }
- 
+
 #atm-message.success {
     color: #00ff88;
 }
- 
+
 #atm-message.error {
     color: #ff4444;
 }
 </style>
 </head>
- 
+
 <body>
- 
+
 <section id="atm-report">
     <div class="atm-overlay">
         <div class="report-form">
- 
+
             <h2>💣 ATM Rablás Jelentés</h2>
- 
+
             <form id="atm-form">
- 
+
                 <input type="text" 
-                       name="dirtymoney" 
+                       name="amount" 
                        placeholder="Piszkospénz mennyiség (Ft)" 
                        pattern="[0-9 ]+" 
-                       title="Csak számokat írj be (pl: 1250000 vagy 1 250 000)" 
                        required>
- 
+
                 <input type="text" 
                        name="name" 
                        placeholder="Neved" 
                        required>
- 
+
                 <input type="text" 
-                       name="time" 
+                       name="date" 
                        placeholder="Időpont" 
                        required>
- 
+
                 <input type="url" 
-                       name="imgur" 
+                       name="imgurlink" 
                        placeholder="Imgur link (https://imgur.com/...)" 
                        pattern="https://(i\.)?imgur\.com/.*" 
                        required>
- 
+
                 <button type="submit">Küldés</button>
- 
+
             </form>
- 
+
             <p id="atm-message"></p>
- 
+
         </div>
     </div>
 </section>
- 
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+<!-- EmailJS v4 -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <script>
-emailjs.init("Ur7_9VkSXmY43Vfng"); // Public Key
- 
+(function() {
+    emailjs.init("Ur7_9VkSXmY43Vfng"); // Public Key
+})();
+
 const form = document.getElementById("atm-form");
 const message = document.getElementById("atm-message");
- 
+
 form.addEventListener("submit", function(e){
     e.preventDefault();
- 
+
     const btn = this.querySelector("button");
     btn.disabled = true;
     btn.textContent = "Küldés...";
- 
+
     emailjs.sendForm(
-        "service_rhz6vjw",      // Service ID
-        "template_jppsq2k",     // Template ID
+        "service_rhz6vjw",   // Service ID
+        "template_jppsq2k",  // Template ID
         this
     )
-    .then(() => {
+    .then((response) => {
+        console.log("SUCCESS!", response.status, response.text);
         showMessage("✅ ATM jelentés sikeresen elküldve!", "success");
         form.reset();
     })
-    .catch(() => {
+    .catch((error) => {
+        console.error("FAILED...", error);
         showMessage("❌ Hiba történt, próbáld újra!", "error");
     })
     .finally(() => {
@@ -162,7 +165,7 @@ form.addEventListener("submit", function(e){
         btn.textContent = "Küldés";
     });
 });
- 
+
 function showMessage(msg, type) {
     message.textContent = msg;
     message.className = type;
@@ -172,7 +175,6 @@ function showMessage(msg, type) {
     }, 5000);
 }
 </script>
- 
-</body>
 
+</body>
 </html>
