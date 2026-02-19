@@ -133,7 +133,7 @@ body {
  
 <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
 <script>
-emailjs.init("PUBLICKEY"); // Public Key
+emailjs.init("Ur7_9VkSXmY43Vfng"); // Public Key
  
 const form = document.getElementById("atm-form");
 const message = document.getElementById("atm-message");
@@ -146,8 +146,8 @@ form.addEventListener("submit", function(e){
     btn.textContent = "Küldés...";
  
     emailjs.sendForm(
-        "service_XXXXX",      // Service ID
-        "template_XXXXX",     // Template ID
+        "service_rhz6vjw",      // Service ID
+        "template_jppsq2k",     // Template ID
         this
     )
     .then(() => {
@@ -174,4 +174,5 @@ function showMessage(msg, type) {
 </script>
  
 </body>
+
 </html>
